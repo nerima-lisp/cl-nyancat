@@ -9,7 +9,13 @@
     # The flake preset. The `mkPackageFlake` call below generates the required
     # outputs, so they are not repeated here.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -74,6 +80,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-tty-kit,
       cl-cli,
       cl-codec-kit,
@@ -202,6 +209,7 @@
       };
 
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       # ONE treefmt evaluation drives both `nix fmt` and `checks.formatting`.
       # Scope stays the preset's default of Nix only.

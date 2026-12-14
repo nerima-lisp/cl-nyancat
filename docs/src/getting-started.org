@@ -1,0 +1,57 @@
+#+TITLE: Getting started
+* Requirements
+SBCL. Its direct dependencies are [[https://github.com/nerima-lisp/cl-tty-kit][cl-tty-kit]] and [[https://github.com/nerima-lisp/cl-cli][cl-cli]]. Nix resolves these and their transitive dependencies for you.
+
+On terminals without 256-color support, use =--no-color= to draw each band with a separate ASCII glyph.
+
+* Run it without installing
+#+begin_src sh
+nix run github:nerima-lisp/cl-nyancat/v0.1.0
+#+end_src
+
+Press =q= or =Ctrl-C= to quit.
+
+* Build the executable
+#+begin_src sh
+git clone https://github.com/nerima-lisp/cl-nyancat
+cd cl-nyancat
+nix build                     # -> ./result/bin/cl-nyancat
+./result/bin/cl-nyancat --duration 5
+#+end_src
+
+For scripted runs, =--frames 120= stops after an exact number of frames. =--width= / =-W= and =--height= / =-H= crop a centered display viewport, while the =--min-*= and =--max-*= flags provide explicit half-open crop bounds. The display controls can be combined with =--no-counter=, =--no-title=, or =--no-clear= when embedding the animation in a terminal workflow.
+
+* Use it as a library
+#+begin_src lisp
+(asdf:load-system "cl-nyancat")
+
+;; Take over the terminal for ten seconds, then restore it.
+(cl-nyancat:run :seed 42 :duration 10)
+#+end_src
+
+The library entry point also accepts =:frames=, =:counterp=, =:titlep=, =:clearp=, =:introp=, explicit crop bounds, and =:viewport-width= / =:viewport-height=. Its =:width= and =:height= arguments continue to control the animation world geometry.
+
+=RUN= manages raw mode, the alternate screen, and cursor visibility. See the [[file:reference/api.org::*=run &key width height seed colorp fps duration frames counterp titlep clearp introp min-rows max-rows min-cols max-cols viewport-width viewport-height stream=][API reference]] for terminal-session details.
+
+If you only want the frames and not the terminal handling, the whole renderer is available as a pure function:
+
+#+begin_src lisp
+(let ((world (cl-nyancat:make-world :width 60 :height 20 :seed 7)))
+  (dotimes (tick 100) (cl-nyancat:world-advance world))
+  (write-string (cl-nyancat:world-to-string world)))
+#+end_src
+
+=WORLD-TO-STRING= returns plain text with no escape sequences and does not need a terminal.
+
+* Development
+#+begin_src sh
+nix develop          # SBCL with CL_SOURCE_REGISTRY already set
+nix run .#test       # run the test suite
+nix flake check      # tests + formatting + paredit lint
+#+end_src
+
+Or, from a checkout with the sibling repositories beside it:
+
+#+begin_src sh
+CL_SOURCE_REGISTRY=/path/to/nerima-lisp// sbcl --script run-tests.lisp
+#+end_src

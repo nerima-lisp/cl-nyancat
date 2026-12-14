@@ -1,0 +1,74 @@
+#+TITLE: cl-nyancat
+[[https://github.com/nerima-lisp/cl-nyancat/actions/workflows/ci.yml][https://github.com/nerima-lisp/cl-nyancat/actions/workflows/ci.yml/badge.svg?branch=main]] [[file:LICENSE][https://img.shields.io/badge/License-MIT-blue.svg]] [[https://nerima-lisp.github.io/cl-nyancat/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
+
+cl-nyancat is a Common Lisp terminal animation built on [[https://github.com/nerima-lisp/cl-tty-kit][cl-tty-kit]]. It targets SBCL on x86_64-linux and aarch64-darwin.
+
+Full documentation is published at [[https://nerima-lisp.github.io/cl-nyancat/]]. The source for that site lives in [[file:docs/src/]].
+
+* Quick Start
+#+begin_src lisp
+(asdf:load-system "cl-nyancat")
+
+(cl-nyancat:run :seed 42 :duration 10)
+;; Fills the current terminal for ten seconds. Press q or Ctrl-C to quit
+;; early, c to toggle color.
+#+end_src
+
+Or, once built, from the command line:
+
+#+begin_src sh
+cl-nyancat --fps 24 --seed 42
+cl-nyancat --frames 120 --no-counter
+cl-nyancat -W 80 -H 24
+#+end_src
+
+The command-line interface is declared through =cl-cli=; see the [[https://nerima-lisp.github.io/cl-nyancat/guide/usage/][usage guide]] for the full display, crop, and terminal-control option set.
+
+* Install
+As a command, from a checkout:
+
+#+begin_src sh
+nix build              # -> ./result/bin/cl-nyancat
+./result/bin/cl-nyancat --duration 5
+#+end_src
+
+Or without cloning: =nix run github:nerima-lisp/cl-nyancat=.
+
+As a library, from another flake:
+
+#+begin_src nix
+# flake.nix
+inputs.cl-nyancat = {
+  url = "github:nerima-lisp/cl-nyancat/v0.1.0";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+#+end_src
+
+Pin a release tag rather than following the default branch. On a =lispDependencies= edge, read =cl-nyancat.packages.<system>.cl-nyancat= -- =packages.default= is the delivered binary, not the ASDF system.
+
+* Documentation
+- [[https://nerima-lisp.github.io/cl-nyancat/getting-started/][Getting started]]
+- [[https://nerima-lisp.github.io/cl-nyancat/guide/usage/][Usage and keybindings]]
+- [[https://nerima-lisp.github.io/cl-nyancat/reference/api/][API reference]]
+- [[https://nerima-lisp.github.io/cl-nyancat/reference/architecture/][Architecture]]
+- [[https://nerima-lisp.github.io/cl-nyancat/project/roadmap/][Roadmap]]
+
+* Development
+#+begin_src sh
+nix develop
+nix build
+nix run .#test
+nix flake check
+nix fmt
+#+end_src
+
+Tests live in =t/= and run under [[https://github.com/nerima-lisp/cl-weave][cl-weave]].
+
+* Contributing
+See the org-wide [[https://github.com/nerima-lisp/.github/blob/main/CONTRIBUTING.md][CONTRIBUTING]] guide and the [[https://github.com/nerima-lisp/.github/blob/main/PACKAGE_STANDARD.org][package standard]].
+
+* Support
+See [[https://github.com/nerima-lisp/.github/blob/main/SUPPORT.md][SUPPORT]].
+
+* License
+MIT. See [[file:LICENSE]].

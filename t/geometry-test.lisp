@@ -15,7 +15,7 @@
        (value (gen-integer :min -20000 :max 20000)))
     ;; SPREAD is generated non-negative and added to LOW rather than
     ;; generating HIGH directly and discarding the run when HIGH < LOW:
-    ;; TEST_STANDARD.md bans GEN-SUCH-THAT for that kind of filtering, since a
+    ;; TEST_STANDARD.org bans GEN-SUCH-THAT for that kind of filtering, since a
     ;; predicate a random pair rarely satisfies can make a run not terminate.
     (let ((high (+ low spread)))
       (expect (<= low (clamp value low high) high) :to-be-truthy))))

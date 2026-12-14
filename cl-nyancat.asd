@@ -5,7 +5,7 @@
 ;;; `load`, an editor evaluating the buffer, flake.nix parsing :version --
 ;;; the file is read in whatever package happens to be current, and an
 ;;; unqualified `defsystem` then fails to read at all. See
-;;; PACKAGE_STANDARD.md "asd の書き方".
+;;; PACKAGE_STANDARD.org "asd の書き方".
 ;;;
 ;;; No sibling package's prefix (cl-tty-kit:, cl-cli:, cl-nyancat/test:) may
 ;;; appear anywhere below. :DEPENDS-ON is not processed until the whole file
@@ -53,7 +53,7 @@ deterministic for a given seed. SBCL only."
   :build-pathname "cl-nyancat"
   :entry-point "cl-nyancat::image-entry-point"
   ;; Mandatory. Without it `asdf:test-system "cl-nyancat"` succeeds while
-  ;; running zero tests. See PACKAGE_STANDARD.md.
+  ;; running zero tests. See PACKAGE_STANDARD.org.
   :in-order-to ((test-op (test-op "cl-nyancat/test"))))
 
 ;;; The test system is `cl-nyancat/test` (singular, slash-separated) with

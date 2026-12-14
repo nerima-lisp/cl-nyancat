@@ -1,0 +1,28 @@
+#+TITLE: cl-nyancat
+cl-nyancat renders a cat, rainbow, and starfield animation in a terminal.
+
+#+begin_src text
+ .    *   --------------  ,------------,  /\_/\
+    .     ++++++++++++++  | . * . * .  | ( -.- )   *
+ ,*        ~~~~~~~~~~~~~~~~| * . * . *  | (  w  )
+   .      ::::::::::::::  | . * . * .  |  \___/       .
+ ,*        **************  | * . * . *  |        *
+    .     ##############  '------------'
+                            ''      ''
+#+end_src
+
+=--no-color= uses one glyph for each rainbow band: =-=, ~=~, =~=, =+=, =*=, =#=. With color enabled, all bands use ~=~, and six 256-color hues distinguish them.
+
+It targets SBCL only. Its direct dependencies are [[https://github.com/nerima-lisp/cl-tty-kit][cl-tty-kit]] for the screen, sprite compositing and tick loop, and [[https://github.com/nerima-lisp/cl-cli][cl-cli]] for the command line.
+
+* Deterministic rendering
+The starfield, rainbow trail, and cat frame are derived from the seed and tick. The renderer does not use =CL:*RANDOM-STATE*=. See the [[file:reference/architecture.org::*Design premise][architecture notes]] for the state model and reproducibility details.
+
+* Where to go next
+| If you want to            | Read                                              |
+|---------------------------+---------------------------------------------------|
+| Run it for the first time | [[file:getting-started.org][Getting started]]     |
+| Know every flag and key   | [[file:guide/usage.org][Usage and keybindings]]   |
+| Call it from Lisp         | [[file:reference/api.org][API reference]]         |
+| Understand the design     | [[file:reference/architecture.org][Architecture]] |
+| See what is not built yet | [[file:project/roadmap.org][Roadmap]]             |

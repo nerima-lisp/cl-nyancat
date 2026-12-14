@@ -1,0 +1,14 @@
+#+TITLE: cl-nyancat
+#+DESCRIPTION: A pop-tart cat rainbow animation for the terminal.
+#+SITE_URL: https://nerima-lisp.github.io/cl-nyancat/
+#+REPO_URL: https://github.com/nerima-lisp/cl-nyancat
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting started]]
+- Guide
+  - [[file:src/guide/usage.org][Usage and keybindings]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+- Project
+  - [[file:src/project/roadmap.org][Roadmap]]
