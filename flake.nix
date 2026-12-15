@@ -60,7 +60,7 @@
     };
 
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.7.0";
       flake = false;
     };
 
